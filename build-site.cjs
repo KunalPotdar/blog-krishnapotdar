@@ -1,46 +1,259 @@
-﻿const fs=require('fs');
-const source=fs.readFileSync('article-source.txt','utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-const title=source[0], body=source.slice(4);
-const kalidasSource=fs.readFileSync('kalidas-source.txt','utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n\r?\n/);
-const kalidasTitle=kalidasSource[0];
-const kalidasBody=kalidasSource.slice(1).map(x=>x.trim()).filter(Boolean);
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-fs.copyFileSync('dist/a4b21f80-b3f0-4d11-8fe1-237983b2d573.png','dist/author-photo.png');
-const header=home=>`<header class="top" style="flex-wrap:wrap"><a class="brand" href="${home}"><span class="brand-mark">अ</span><span>सर्वस्पर्शी अक्षरयात्रा<small>कृष्णा पोतदार यांचा मराठी लेखसंग्रह</small></span></a><nav aria-label="मुख्य नेव्हिगेशन"><a href="${home}">मुखपृष्ठ</a><a href="${home}#articles">लेखसंग्रह</a><a href="${home}#books">पुस्तके</a></nav></header>`;
-const footer=`<footer><span>सर्वस्पर्शी अक्षरयात्रा</span><span>लेखन व संकलन · कृष्णा पोतदार</span></footer>`;
-const base=(title,body,stylesheet,home)=>`<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="कृष्णा पोतदार यांचा मराठी लेखसंग्रह — सर्वस्पर्शी अक्षरयात्रा."><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="${stylesheet}"></head><body>${header(home)}${body}${footer}</body></html>`;
-fs.writeFileSync('index.html',base('सर्वस्पर्शी अक्षरयात्रा',`<main><section class="hero"><div class="hero-copy"><p class="eyebrow">शब्द · विचार · अनुभूती</p><h1>सर्वस्पर्शी<br><em>अक्षरयात्रा</em></h1><p class="intro">मराठी मातीतील विचारांना, साहित्याला आणि अनुभवांना वाहिलेली एक अक्षरवाट.</p><a class="button" href="#articles">लेखसंग्रह वाचा</a><div class="author"><img class="author-photo" src="dist/author-photo.png" alt="कृष्णा पोतदार" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:3px solid #fff;box-shadow:0 4px 16px rgba(36,51,47,.18)"><span><small>लेखक</small><strong>कृष्णा पोतदार</strong></span></div></div><div class="hero-art" aria-hidden="true"><div class="art-circle"><span>अक्षर</span><b>यात्रा</b></div><div class="art-caption">विचारांना शब्दांची सोबत</div><span class="art-star">✳</span></div></section><section id="articles" class="articles"><div class="section-heading"><div><p class="eyebrow">वाचनाची सुरुवात</p><h2>लेखसंग्रह</h2></div><p>विचारांच्या नव्या वाटा शोधूया, एका लेखापासून.</p></div><div class="grid"><a class="card" href="dist/dnyaneshwari.html"><div class="card-art"><span class="card-ornament">॥</span><span class="card-word">ज्ञानेश्वरी</span><span class="card-line">ज्ञान · भक्ती · साहित्य</span></div><div class="card-body"><p class="eyebrow">साहित्य आणि अध्यात्म</p><h3>${esc(title)}</h3><p>ज्ञानेश्वरीतील मराठी भाषेचे सामर्थ्य, भक्ती आणि सर्वसमावेशक विचारांचा मागोवा.</p><div class="card-bottom"><span>कृष्णा पोतदार</span><span class="read">लेख वाचा</span></div></div></a><a class="card" href="dist/kalidas.html"><div class="card-art"><span class="card-ornament">✽</span><span class="card-word">महाकवी</span><span class="card-line">प्रेम · सौंदर्य · निसर्ग</span></div><div class="card-body"><p class="eyebrow">साहित्य आणि काव्य</p><h3>${esc(kalidasTitle)}</h3><p>कालिदासाच्या काव्यातील प्रेम, निसर्गदृष्टी आणि अजरामर साहित्यकृतींचा परिचय.</p><div class="card-bottom"><span>डॉ. कृष्णा पोतदार</span><span class="read">लेख वाचा</span></div></div></a></div></section></main>`, 'dist/style.css', 'index.html'));
-fs.writeFileSync('dist/dnyaneshwari.html',base(title,`<main class="article-page"><a class="back" href="../index.html#articles">‹ &nbsp; लेखसंग्रहाकडे परत</a><article><header class="article-header"><p class="eyebrow">साहित्य आणि अध्यात्म</p><h1>${esc(title)}</h1><p class="byline">लेखक <strong>डॉ. कृष्णा पोतदार</strong></p></header><div class="article-content">${body.map(p=>`<p>${esc(p)}</p>`).join('\n')}</div></article><div class="endmark">✳</div><a class="back bottom-back" href="../index.html#articles">‹ &nbsp; आणखी वाचनासाठी मुखपृष्ठावर जा</a></main>`, 'style.css', '../index.html'));
-fs.writeFileSync('dist/kalidas.html',base(kalidasTitle,`<main class="article-page"><a class="back" href="../index.html#articles">‹ &nbsp; लेखसंग्रहाकडे परत</a><article><header class="article-header"><p class="eyebrow">साहित्य आणि काव्य</p><h1>${esc(kalidasTitle)}</h1><p class="byline">लेखक <strong>डॉ. कृष्णा पोतदार</strong></p></header><div class="article-content">${kalidasBody.map(p=>`<p>${esc(p)}</p>`).join('\n')}</div></article><div class="endmark">✳</div><a class="back bottom-back" href="../index.html#articles">‹ &nbsp; आणखी वाचनासाठी मुखपृष्ठावर जा</a></main>`, 'style.css', '../index.html'));
-console.log(`Created articles with ${body.length} and ${kalidasBody.length} paragraphs.`);
+﻿// Builds the author website: index.html (home) + dist/<slug>.html (articles) + dist/style.css.
+// Run with:  node build-site.cjs
+const fs = require('fs');
 
-const vitthalSource=fs.readFileSync('sarvasamanyanche-parabrahma-source.txt','utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-const vitthalTitle=vitthalSource[0], vitthalBody=vitthalSource.slice(4);
-const vitthalCard=`<a class="card" href="dist/sarvasamanyanche-parabrahma.html"><div class="card-art"><span class="card-ornament">॥</span><span class="card-word">विठ्ठल</span><span class="card-line">भक्ती · समता · प्रेम</span></div><div class="card-body"><p class="eyebrow">भक्ती आणि अध्यात्म</p><h3>${esc(vitthalTitle)}</h3><p>वारकरी संतांच्या अभंगांतून विठ्ठलभक्ती, प्रेम, समता आणि सदाचाराचा संदेश.</p><div class="card-bottom"><span>डॉ. कृष्णा पोतदार</span><span class="read">लेख वाचा</span></div></div></a>`;
-const additionalArticles=[
-  {source:'nirmala-putul-source.txt',slug:'nirmala-putul',category:'स्त्री विमर्श आणि साहित्य',word:'निर्मला पुतुल',line:'स्त्री · आदिवासी · कविता',description:'आदिवासी स्त्रियांचे जीवन, शोषण, हक्क आणि मानवी संवेदनांची मांडणी.'},
-  {source:'gulzar-source.txt',slug:'gulzar',category:'साहित्य आणि चित्रपट',word:'गुलजार',line:'कविता · सिनेमा · संवेदना',description:'कविता, त्रिवेणी, चित्रपट आणि विविध भाषांवरील प्रेमाचा बहुआयामी कलावंत.'},
-  {source:'sant-namdev-source.txt',slug:'sant-namdev',category:'भक्ती आणि अध्यात्म',word:'नामदेव',line:'भक्ती · समता · समाज',description:'नामस्मरण, प्रेम, समता आणि समाजप्रबोधनाचा संत नामदेवांच्या कार्यातून घेतलेला मागोवा.'}
-].map(article=>{
-  const source=fs.readFileSync(article.source,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  return {...article,title:source[0],body:source.slice(4)};
-});
-const additionalCards=additionalArticles.map(article=>`<a class="card" href="dist/${article.slug}.html"><div class="card-art"><span class="card-ornament">✽</span><span class="card-word">${esc(article.word)}</span><span class="card-line">${esc(article.line)}</span></div><div class="card-body"><p class="eyebrow">${esc(article.category)}</p><h3>${esc(article.title)}</h3><p>${esc(article.description)}</p><div class="card-bottom"><span>डॉ. कृष्णा पोतदार</span><span class="read">लेख वाचा</span></div></div></a>`).join('');
-const generatedHomePage=fs.readFileSync('index.html','utf8');
-const homePageWithBooksLink=generatedHomePage.replace('<a class="button" href="#articles">लेखसंग्रह वाचा</a>','<a class="button" href="#articles" style="margin-right:10px">लेखसंग्रह वाचा</a><a class="button" href="#books">पुस्तके</a>');
-if (homePageWithBooksLink===generatedHomePage) throw new Error('Could not add the books link to the hero section.');
-const homePage=homePageWithBooksLink.replace('</div></section></main>',`${vitthalCard}${additionalCards}</div></section></main>`);
-const booksSection='<section id="books" class="articles"><div class="section-heading"><div><p class="eyebrow">वाचनासाठी</p><h2>पुस्तके</h2></div><p>पुस्तकांची माहिती लवकरच उपलब्ध होईल.</p></div></section>';
-const homePageWithBooks=homePage.replace('</section></main>',`${booksSection}</main>`);
-if (homePageWithBooks===homePage) throw new Error('Could not add the books section to the homepage.');
-fs.writeFileSync('index.html',homePageWithBooks);
-fs.writeFileSync('dist/sarvasamanyanche-parabrahma.html',base(vitthalTitle,`<main class="article-page"><a class="back" href="../index.html#articles">‹ &nbsp; लेखसंग्रहाकडे परत</a><article><header class="article-header"><p class="eyebrow">भक्ती आणि अध्यात्म</p><h1>${esc(vitthalTitle)}</h1><p class="byline">लेखक <strong>डॉ. कृष्णा पोतदार</strong></p></header><div class="article-content">${vitthalBody.map(p=>`<p>${esc(p)}</p>`).join('\n')}</div></article><div class="endmark">✳</div><a class="back bottom-back" href="../index.html#articles">‹ &nbsp; आणखी वाचनासाठी मुखपृष्ठावर जा</a></main>`, 'style.css', '../index.html'));
-for (const article of additionalArticles) {
-  fs.writeFileSync(`dist/${article.slug}.html`,base(article.title,`<main class="article-page"><a class="back" href="../index.html#articles">‹ &nbsp; लेखसंग्रहाकडे परत</a><article><header class="article-header"><p class="eyebrow">${esc(article.category)}</p><h1>${esc(article.title)}</h1><p class="byline">लेखक <strong>डॉ. कृष्णा पोतदार</strong></p></header><div class="article-content">${article.body.map(p=>`<p>${esc(p)}</p>`).join('\n')}</div></article><div class="endmark">✳</div><a class="back bottom-back" href="../index.html#articles">‹ &nbsp; आणखी वाचनासाठी मुखपृष्ठावर जा</a></main>`, 'style.css', '../index.html'));
+/* ------------------------------------------------------------------ *
+ *  Site & author details — edit these freely                          *
+ * ------------------------------------------------------------------ */
+const site = {
+  name: 'सर्वस्पर्शी अक्षरयात्रा',
+  author: 'डॉ. कृष्णा पोतदार',
+  authorShort: 'कृष्णा पोतदार',
+  role: 'मराठी लेखक',
+  tagline: 'मराठी मातीतील विचारांना, साहित्याला आणि अनुभवांना वाहिलेली एक अक्षरवाट.',
+  // Short bio shown in the "लेखकाविषयी" section and at the end of every article.
+  bio: [
+    'डॉ. कृष्णा पोतदार हे मराठी लेखक असून संत साहित्य, भारतीय अभिजात काव्य आणि समकालीन साहित्य हे त्यांच्या लेखनाचे प्रमुख विषय आहेत.',
+    'ज्ञानेश्वरी, संत नामदेव आणि विठ्ठलभक्तीपासून कालिदास, गुलजार आणि निर्मला पुतुल यांच्यापर्यंत त्यांच्या लेखनाचा पट विस्तारलेला आहे. विचारांना शब्दांची सोबत देणारी ही अक्षरयात्रा सर्व वाचकांसाठी खुली आहे.',
+  ],
+  whatsapp: '919422895465',
+  photo: 'dist/author-photo.jpg',
+  photoSmall: 'dist/author-photo-sm.jpg',
+};
+
+// Topics drive the filter chips on the home page and card colours.
+const topics = {
+  sant: 'संत साहित्य',
+  kavya: 'अभिजात काव्य',
+  samakalin: 'समकालीन साहित्य',
+};
+
+// Articles in display order. The first one is featured on the home page.
+const articles = [
+  { source: 'article-source.txt', slug: 'dnyaneshwari', topic: 'sant', category: 'साहित्य आणि अध्यात्म', word: 'ज्ञानेश्वरी', line: 'ज्ञान · भक्ती · साहित्य', description: 'ज्ञानेश्वरीतील मराठी भाषेचे सामर्थ्य, भक्ती आणि सर्वसमावेशक विचारांचा मागोवा.' },
+  { source: 'kalidas-source.txt', slug: 'kalidas', topic: 'kavya', category: 'साहित्य आणि काव्य', word: 'महाकवी', line: 'प्रेम · सौंदर्य · निसर्ग', description: 'कालिदासाच्या काव्यातील प्रेम, निसर्गदृष्टी आणि अजरामर साहित्यकृतींचा परिचय.' },
+  { source: 'sarvasamanyanche-parabrahma-source.txt', slug: 'sarvasamanyanche-parabrahma', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'विठ्ठल', line: 'भक्ती · समता · प्रेम', description: 'वारकरी संतांच्या अभंगांतून विठ्ठलभक्ती, प्रेम, समता आणि सदाचाराचा संदेश.', verseLines: 4 },
+  { source: 'nirmala-putul-source.txt', slug: 'nirmala-putul', topic: 'samakalin', category: 'स्त्री विमर्श आणि साहित्य', word: 'निर्मला पुतुल', line: 'स्त्री · आदिवासी · कविता', description: 'आदिवासी स्त्रियांचे जीवन, शोषण, हक्क आणि मानवी संवेदनांची मांडणी.' },
+  { source: 'gulzar-source.txt', slug: 'gulzar', topic: 'samakalin', category: 'साहित्य आणि चित्रपट', word: 'गुलजार', line: 'कविता · सिनेमा · संवेदना', description: 'कविता, त्रिवेणी, चित्रपट आणि विविध भाषांवरील प्रेमाचा बहुआयामी कलावंत.' },
+  { source: 'sant-namdev-source.txt', slug: 'sant-namdev', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'नामदेव', line: 'भक्ती · समता · समाज', description: 'नामस्मरण, प्रेम, समता आणि समाजप्रबोधनाचा संत नामदेवांच्या कार्यातून घेतलेला मागोवा.' },
+];
+
+/* ------------------------------------------------------------------ *
+ *  Helpers                                                            *
+ * ------------------------------------------------------------------ */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const mr = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]);
+// Lines at the top of a source file that hold the author's name / phone / email, not article text.
+const isMetaLine = l => /कृष्णा पोतदार|@|^[\d०-९\s+]+$/.test(l);
+
+for (const a of articles) {
+  const lines = fs.readFileSync(a.source, 'utf8').replace(/^﻿/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  a.title = lines[0];
+  let i = 1;
+  while (i < lines.length && i <= 3 && isMetaLine(lines[i])) i++;
+  a.body = lines.slice(i);
+  a.minutes = Math.max(1, Math.round(a.body.join(' ').split(/\s+/).length / 180));
+  a.url = `dist/${a.slug}.html`;
 }
-const vitthalVerse=vitthalBody.slice(-4);
-const plainVerse=vitthalVerse.map(line=>`<p>${esc(line)}</p>`).join('\n');
-const formattedVerse=`<blockquote class="article-verse" style="text-align:center">${vitthalVerse.map(line=>`<p><strong>${esc(line)}</strong></p>`).join('\n')}</blockquote>`;
-const vitthalPage=fs.readFileSync('dist/sarvasamanyanche-parabrahma.html','utf8');
-if (!vitthalPage.includes(plainVerse)) throw new Error('Could not locate the Vitthal verse in the generated article.');
-fs.writeFileSync('dist/sarvasamanyanche-parabrahma.html',vitthalPage.replace(plainVerse,formattedVerse));
+const totalMinutes = articles.reduce((t, a) => t + a.minutes, 0);
+const usedTopics = Object.keys(topics).filter(t => articles.some(a => a.topic === t));
+
+/* ------------------------------------------------------------------ *
+ *  Shared pieces                                                      *
+ * ------------------------------------------------------------------ */
+const icon = {
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5Zm0 1.8a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.6.7.7-2.5-.2-.3A7.7 7.7 0 0 1 12 4.3Zm-3.2 3.9c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.4-.4-.4-.5-.4h-.4Z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+};
+
+const waLink = `https://wa.me/${site.whatsapp}`;
+const readTime = a => `<span class="meta-time">${icon.clock}${mr(a.minutes)} मिनिटे वाचन</span>`;
+
+const header = root => `<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="${root}index.html"><span class="brand-mark">कृ</span><span class="brand-text"><strong>${site.author}</strong><small>${site.name}</small></span></a>
+<nav aria-label="मुख्य नेव्हिगेशन"><a href="${root}index.html#writing">लेखन</a><a href="${root}index.html#about">लेखकाविषयी</a><a href="${root}index.html#books">पुस्तके</a><a class="nav-cta" href="${root}index.html#contact">संपर्क</a></nav>
+</div></header>`;
+
+const footer = root => `<footer class="site-footer"><div class="wrap footer-inner">
+<div><a class="brand brand--light" href="${root}index.html"><span class="brand-mark">कृ</span><span class="brand-text"><strong>${site.author}</strong><small>${site.name}</small></span></a><p>${site.tagline}</p></div>
+<nav aria-label="तळटीप नेव्हिगेशन"><a href="${root}index.html#writing">लेखन</a><a href="${root}index.html#about">लेखकाविषयी</a><a href="${root}index.html#books">पुस्तके</a><a href="${root}index.html#contact">संपर्क</a></nav>
+</div><div class="wrap footer-base"><span>© ${mr(new Date().getFullYear())} ${site.author}</span><span>लेखन व संकलन · ${site.authorShort}</span></div></footer>
+<a class="wa-float" href="${waLink}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp वर संपर्क साधा">${icon.chat}<span>WhatsApp</span></a>`;
+
+const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1f3a35"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#f1dca7" font-family="serif">कृ</text></svg>')}`;
+
+const page = ({ title, description, root, body, script = '' }) => `<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="author" content="${site.author}">
+<meta property="og:type" content="${root ? 'article' : 'website'}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:locale" content="mr_IN">
+<meta name="theme-color" content="#1f3a35">
+<link rel="icon" href="${favicon}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${root}dist/style.css">
+</head>
+<body>
+<a class="skip" href="#main">मुख्य मजकुराकडे जा</a>
+${header(root)}
+<main id="main">
+${body}
+</main>
+${footer(root)}
+${script ? `<script>${script}</script>` : ''}
+</body>
+</html>
+`;
+
+const card = (a, root, extra = '') => `<a class="card topic-${a.topic}${extra}" href="${root}${a.url}" data-topic="${a.topic}">
+<div class="card-art" aria-hidden="true"><span class="card-ornament">${a.topic === 'sant' ? '॥' : '✽'}</span><span class="card-word">${esc(a.word)}</span><span class="card-line">${esc(a.line)}</span></div>
+<div class="card-body"><p class="eyebrow">${esc(a.category)}</p><h3>${esc(a.title)}</h3><p class="card-desc">${esc(a.description)}</p>
+<div class="card-meta">${readTime(a)}<span class="read-link">वाचा ${icon.arrow}</span></div></div>
+</a>`;
+
+/* ------------------------------------------------------------------ *
+ *  Home page                                                          *
+ * ------------------------------------------------------------------ */
+const vitthal = articles.find(a => a.verseLines);
+const quoteLines = vitthal ? vitthal.body.slice(-vitthal.verseLines) : [];
+const fillers = (3 - ((articles.length - 1) % 3)) % 3;
+
+const home = page({
+  title: `${site.author} — ${site.name}`,
+  description: `${site.author} यांचे मराठी लेखन — ${site.name}. ${site.tagline}`,
+  root: '',
+  body: `
+<section class="hero"><div class="wrap hero-inner">
+  <div class="hero-copy">
+    <p class="eyebrow">शब्द · विचार · अनुभूती</p>
+    <h1>सर्वस्पर्शी<br><em>अक्षरयात्रा</em></h1>
+    <p class="hero-author"><small>संपादन</small><strong>${site.author}</strong></p>
+    <p class="hero-intro">${site.tagline}</p>
+    <p class="hero-sub">संत साहित्य, अभिजात काव्य आणि समकालीन साहित्यावरील चिंतनशील लेखन.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#writing">लेखन वाचा ${icon.arrow}</a><a class="btn btn-ghost" href="#about">लेखकाविषयी</a></div>
+    <dl class="hero-stats">
+      <div><dt>${mr(articles.length)}</dt><dd>प्रकाशित लेख</dd></div>
+      <div><dt>${mr(usedTopics.length)}</dt><dd>लेखनविषय</dd></div>
+      <div><dt>${mr(totalMinutes)}</dt><dd>मिनिटांचे वाचन</dd></div>
+    </dl>
+  </div>
+  <figure class="portrait">
+    <div class="portrait-frame"><img src="${site.photo}" alt="${site.author}" width="720" height="926" fetchpriority="high"></div>
+    <figcaption class="portrait-badge"><span>अक्षर</span><b>यात्रा</b></figcaption>
+    <span class="portrait-star" aria-hidden="true">✳</span>
+  </figure>
+</div></section>
+
+<section id="writing" class="section section-writing"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">वाचनाची सुरुवात</p><h2>लेखन</h2></div>
+    <div class="filters" role="group" aria-label="विषयानुसार लेख निवडा">
+      <button type="button" data-filter="all" aria-pressed="true">सर्व</button>
+      ${usedTopics.map(t => `<button type="button" data-filter="${t}" aria-pressed="false">${topics[t]}</button>`).join('\n      ')}
+    </div>
+  </div>
+  <div class="grid">
+    ${articles.map((a, i) => card(a, '', i === 0 ? ' card--feature' : '')).join('\n    ')}
+    ${'<div class="card card--soon" aria-hidden="true"><span>✳</span><p>पुढील लेख लवकरच</p><small>अक्षरयात्रा सुरूच आहे</small></div>'.repeat(fillers)}
+  </div>
+</div></section>
+
+${quoteLines.length ? `<section class="quote-band"><div class="wrap">
+  <span class="quote-mark" aria-hidden="true">॥</span>
+  <blockquote>${quoteLines.map(l => `<p>${esc(l)}</p>`).join('')}</blockquote>
+  <a class="quote-source" href="${vitthal.url}">— ${esc(vitthal.title)} ${icon.arrow}</a>
+</div></section>` : ''}
+
+<section id="about" class="section section-about"><div class="wrap about-inner">
+  <div class="about-photo"><img src="${site.photo}" alt="" width="720" height="926" loading="lazy"></div>
+  <div class="about-copy">
+    <p class="eyebrow">लेखकाविषयी</p>
+    <h2>${site.author}</h2>
+    ${site.bio.map(p => `<p>${esc(p)}</p>`).join('\n    ')}
+    <ul class="topic-list">
+      ${usedTopics.map(t => `<li class="topic-${t}"><strong>${topics[t]}</strong><span>${mr(articles.filter(a => a.topic === t).length)} लेख</span></li>`).join('\n      ')}
+    </ul>
+  </div>
+</div></section>
+
+<section id="books" class="section section-books"><div class="wrap books-inner">
+  <div class="book-mock" aria-hidden="true"><div class="book-cover"><span>॥</span><b>आगामी</b><small>${site.author}</small></div></div>
+  <div>
+    <p class="eyebrow">वाचनासाठी</p>
+    <h2>पुस्तके</h2>
+    <p class="lead">पुस्तकांची माहिती लवकरच उपलब्ध होईल.</p>
+    <p>नव्या पुस्तकांविषयी माहिती मिळवण्यासाठी WhatsApp वर संपर्क साधा.</p>
+  </div>
+</div></section>
+
+<section id="contact" class="section section-contact"><div class="wrap">
+  <div class="contact-card">
+    <div><p class="eyebrow">संवाद</p><h2>संवाद साधूया</h2><p>लेखांविषयी अभिप्राय, प्रतिक्रिया किंवा साहित्यविषयक संवादासाठी नक्की संपर्क साधा.</p></div>
+    <a class="btn btn-light" href="${waLink}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर संपर्क</a>
+  </div>
+</div></section>`,
+  script: `document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.filter,g=document.querySelector('.grid');document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.classList.toggle('is-filtered',f!=='all');g.querySelectorAll('.card[data-topic]').forEach(function(c){c.hidden=f!=='all'&&c.dataset.topic!==f})})});`,
+});
+fs.writeFileSync('index.html', home);
+
+/* ------------------------------------------------------------------ *
+ *  Article pages                                                      *
+ * ------------------------------------------------------------------ */
+articles.forEach((a, i) => {
+  const root = '../';
+  const prose = a.verseLines ? a.body.slice(0, -a.verseLines) : a.body;
+  const verse = a.verseLines ? `<blockquote class="verse">${a.body.slice(-a.verseLines).map(l => `<p>${esc(l)}</p>`).join('')}</blockquote>` : '';
+  const prev = articles[(i - 1 + articles.length) % articles.length];
+  const next = articles[(i + 1) % articles.length];
+  const related = [...articles.filter(x => x !== a && x.topic === a.topic), ...articles.filter(x => x !== a && x.topic !== a.topic)].slice(0, 3);
+
+  const html = page({
+    title: `${a.title} — ${site.author}`,
+    description: a.description,
+    root,
+    body: `
+<div class="progress" aria-hidden="true"><span></span></div>
+<article class="article topic-${a.topic}">
+  <header class="article-head"><div class="wrap-narrow">
+    <a class="back" href="${root}index.html#writing">${icon.back} सर्व लेख</a>
+    <p class="eyebrow">${esc(a.category)} · ${topics[a.topic]}</p>
+    <h1>${esc(a.title)}</h1>
+    <div class="byline"><img src="${root}${site.photoSmall}" alt="" width="200" height="257"><div><strong>${site.author}</strong><span>${readTime(a)}</span></div></div>
+  </div></header>
+  <div class="article-body wrap-narrow">
+    ${prose.map(p => `<p>${esc(p)}</p>`).join('\n    ')}
+    ${verse}
+    <div class="endmark" aria-hidden="true">॥ ✳ ॥</div>
+    <div class="share"><span>हा लेख आवडला? मित्रांना पाठवा</span><a class="btn btn-small" data-share href="https://wa.me/?text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर शेअर करा</a></div>
+    <aside class="author-box"><img src="${root}${site.photoSmall}" alt="" width="200" height="257" loading="lazy"><div><p class="eyebrow">लेखक</p><h2>${site.author}</h2><p>${esc(site.bio[0])}</p><a href="${root}index.html#about">अधिक माहिती ${icon.arrow}</a></div></aside>
+  </div>
+</article>
+<nav class="pager wrap-narrow" aria-label="इतर लेख">
+  <a href="${prev.slug}.html"><small>${icon.back} मागील लेख</small><span>${esc(prev.title)}</span></a>
+  <a href="${next.slug}.html" class="pager-next"><small>पुढील लेख ${icon.arrow}</small><span>${esc(next.title)}</span></a>
+</nav>
+<section class="section section-related"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">आणखी वाचा</p><h2>इतर लेख</h2></div></div>
+  <div class="grid">${related.map(r => card(r, root)).join('\n')}</div>
+</div></section>`,
+    script: `(function(){var s=document.querySelector('.progress span'),h=document.documentElement;function u(){var m=h.scrollHeight-h.clientHeight;s.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',u,{passive:true});u();var w=document.querySelector('[data-share]');w.href='https://wa.me/?text='+encodeURIComponent(${JSON.stringify(a.title)}+' — '+location.href);})();`,
+  });
+  fs.writeFileSync(a.url, html);
+});
+
+/* ------------------------------------------------------------------ *
+ *  Stylesheet                                                         *
+ * ------------------------------------------------------------------ */
+fs.writeFileSync('dist/style.css', fs.readFileSync('site.css', 'utf8'));
+
+console.log(`Built home page and ${articles.length} articles: ${articles.map(a => `${a.slug} (${a.body.length} ¶, ${a.minutes} min)`).join(', ')}`);
