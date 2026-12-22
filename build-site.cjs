@@ -13,12 +13,14 @@ const site = {
   tagline: 'मराठी मातीतील विचारांना, साहित्याला आणि अनुभवांना वाहिलेली एक अक्षरवाट.',
   // Short bio shown in the "लेखकाविषयी" section and at the end of every article.
   bio: [
-    'डॉ. कृष्णा पोतदार हे मराठी लेखक असून संत साहित्य, भारतीय अभिजात काव्य आणि समकालीन साहित्य हे त्यांच्या लेखनाचे प्रमुख विषय आहेत.',
-    'ज्ञानेश्वरी, संत नामदेव आणि विठ्ठलभक्तीपासून कालिदास, गुलजार आणि निर्मला पुतुल यांच्यापर्यंत त्यांच्या लेखनाचा पट विस्तारलेला आहे. विचारांना शब्दांची सोबत देणारी ही अक्षरयात्रा सर्व वाचकांसाठी खुली आहे.',
+    'डॉ. कृष्णा पोतदार हे मराठी लेखक असून संत साहित्य, भारतीय अभिजात काव्य, समकालीन साहित्य, तत्त्वज्ञान आणि समाज-राज्य हे त्यांच्या लेखनाचे प्रमुख विषय आहेत.',
+    'ज्ञानेश्वरी, संत नामदेव, संत गाडगेबाबा, संत तुकाराम, राष्ट्रसंत तुकडोजी महाराज आणि विठ्ठलभक्तीपासून कालिदास, रवींद्रनाथ टागोर, गुलजार, निर्मला पुतुल, भगवान बुद्ध, पाउलो कोएलो आणि भारतीय संविधान यांच्यापर्यंत त्यांच्या लेखनाचा पट विस्तारलेला आहे. विचारांना शब्दांची सोबत देणारी ही अक्षरयात्रा सर्व वाचकांसाठी खुली आहे.',
   ],
   whatsapp: '919422895465',
   photo: 'dist/author-photo.jpg',
   photoSmall: 'dist/author-photo-sm.jpg',
+  heroBanner: 'dist/hero-bg.jpg',
+  heroBannerSmall: 'dist/hero-bg-md.jpg',
 };
 
 // Topics drive the filter chips on the home page and card colours.
@@ -26,16 +28,25 @@ const topics = {
   sant: 'संत साहित्य',
   kavya: 'अभिजात काव्य',
   samakalin: 'समकालीन साहित्य',
+  tattvadnyan: 'तत्त्वज्ञान आणि जीवनविचार',
+  samaj: 'समाज आणि राज्य',
 };
 
 // Articles in display order. The first one is featured on the home page.
 const articles = [
   { source: 'article-source.txt', slug: 'dnyaneshwari', topic: 'sant', category: 'साहित्य आणि अध्यात्म', word: 'ज्ञानेश्वरी', line: 'ज्ञान · भक्ती · साहित्य', description: 'ज्ञानेश्वरीतील मराठी भाषेचे सामर्थ्य, भक्ती आणि सर्वसमावेशक विचारांचा मागोवा.' },
   { source: 'kalidas-source.txt', slug: 'kalidas', topic: 'kavya', category: 'साहित्य आणि काव्य', word: 'महाकवी', line: 'प्रेम · सौंदर्य · निसर्ग', description: 'कालिदासाच्या काव्यातील प्रेम, निसर्गदृष्टी आणि अजरामर साहित्यकृतींचा परिचय.' },
+  { source: 'ravindranath-tagore-source.txt', slug: 'ravindranath-tagore', topic: 'kavya', category: 'साहित्य आणि तत्त्वज्ञान', word: 'रवींद्रनाथ', line: 'कविता · शिक्षण · तत्त्वज्ञान', description: 'रवींद्रनाथ टागोर यांच्या काव्य, अध्यात्म, शिक्षण आणि मानवतावादी विचारांचा मागोवा.' },
+  { source: 'sant-tukaram-source.txt', slug: 'sant-tukaram', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'तुकाराम', line: 'भक्ती · संघर्ष · समता', description: 'तुकारामांच्या अभंगांतून भक्ती, अंत:संघर्ष, विनम्रता आणि समाजप्रबोधनाचा मागोवा.' },
   { source: 'sarvasamanyanche-parabrahma-source.txt', slug: 'sarvasamanyanche-parabrahma', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'विठ्ठल', line: 'भक्ती · समता · प्रेम', description: 'वारकरी संतांच्या अभंगांतून विठ्ठलभक्ती, प्रेम, समता आणि सदाचाराचा संदेश.', verseLines: 4 },
   { source: 'nirmala-putul-source.txt', slug: 'nirmala-putul', topic: 'samakalin', category: 'स्त्री विमर्श आणि साहित्य', word: 'निर्मला पुतुल', line: 'स्त्री · आदिवासी · कविता', description: 'आदिवासी स्त्रियांचे जीवन, शोषण, हक्क आणि मानवी संवेदनांची मांडणी.' },
   { source: 'gulzar-source.txt', slug: 'gulzar', topic: 'samakalin', category: 'साहित्य आणि चित्रपट', word: 'गुलजार', line: 'कविता · सिनेमा · संवेदना', description: 'कविता, त्रिवेणी, चित्रपट आणि विविध भाषांवरील प्रेमाचा बहुआयामी कलावंत.' },
+  { source: 'the-alchemist-source.txt', slug: 'the-alchemist', topic: 'samakalin', category: 'कादंबरी आणि प्रेरणा', word: 'द अल्केमिस्ट', line: 'स्वप्न · साहस · प्रेरणा', description: 'पाउलो कोएलो यांच्या द अल्केमिस्ट कादंबरीतील स्वप्न, आत्मशोध आणि जीवनप्रेरणेचा मागोवा.' },
   { source: 'sant-namdev-source.txt', slug: 'sant-namdev', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'नामदेव', line: 'भक्ती · समता · समाज', description: 'नामस्मरण, प्रेम, समता आणि समाजप्रबोधनाचा संत नामदेवांच्या कार्यातून घेतलेला मागोवा.' },
+  { source: 'sant-gadge-baba-source.txt', slug: 'sant-gadge-baba', topic: 'sant', category: 'समाज सुधारणा आणि संत साहित्य', word: 'गाडगेबाबा', line: 'शिक्षण · समता · स्वच्छता', description: 'शिक्षण, अंधश्रद्धा निर्मूलन, जातीय सलोखा आणि स्वच्छतेच्या गाडगेबाबांच्या विचारांचा मागोवा.' },
+  { source: 'buddha-source.txt', slug: 'buddha', topic: 'tattvadnyan', category: 'तत्त्वज्ञान आणि जीवन', word: 'भगवान बुद्ध', line: 'प्रज्ञा · करुणा · शील', description: 'भगवान बुद्धांच्या चार आर्यसत्ये, अष्टांग मार्ग, पंचशील आणि शाश्वत शिकवणीचा मागोवा.' },
+  { source: 'constitution-source.txt', slug: 'constitution', topic: 'samaj', category: 'समाज आणि राज्य', word: 'संविधान', line: 'लोकशाही · समता · न्याय', description: 'भारतीय संविधानातील लोकशाही, समता, धर्मनिरपेक्षता आणि सामाजिक न्यायाचा मागोवा.' },
+  { source: 'tukdoji-maharaj-source.txt', slug: 'tukdoji-maharaj', topic: 'sant', category: 'समाज सुधारणा आणि संत साहित्य', word: 'तुकडोजी', line: 'ऐक्य · ग्रामविकास · सेवा', description: 'राष्ट्रसंत तुकडोजी महाराजांच्या सामाजिक ऐक्य, ग्रामविकास आणि मानवसेवेच्या विचारांचा मागोवा.' },
 ];
 
 /* ------------------------------------------------------------------ *
@@ -133,7 +144,9 @@ const home = page({
   description: `${site.author} यांचे मराठी लेखन — ${site.name}. ${site.tagline}`,
   root: '',
   body: `
-<section class="hero"><div class="wrap hero-inner">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="${site.heroBanner}" srcset="${site.heroBannerSmall} 1280w, ${site.heroBanner} 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
   <div class="hero-copy">
     <p class="eyebrow">शब्द · विचार · अनुभूती</p>
     <h1>सर्वस्पर्शी<br><em>अक्षरयात्रा</em></h1>
@@ -147,11 +160,6 @@ const home = page({
       <div><dt>${mr(totalMinutes)}</dt><dd>मिनिटांचे वाचन</dd></div>
     </dl>
   </div>
-  <figure class="portrait">
-    <div class="portrait-frame"><img src="${site.photo}" alt="${site.author}" width="720" height="926" fetchpriority="high"></div>
-    <figcaption class="portrait-badge"><span>अक्षर</span><b>यात्रा</b></figcaption>
-    <span class="portrait-star" aria-hidden="true">✳</span>
-  </figure>
 </div></section>
 
 <section id="writing" class="section section-writing"><div class="wrap">
