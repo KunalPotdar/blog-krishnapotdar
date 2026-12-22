@@ -93,7 +93,7 @@ const footer = root => `<footer class="site-footer"><div class="wrap footer-inne
 </div><div class="wrap footer-base"><span>© ${mr(new Date().getFullYear())} ${site.author}</span><span>लेखन व संकलन · ${site.authorShort}</span></div></footer>
 <a class="wa-float" href="${waLink}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp वर संपर्क साधा">${icon.chat}<span>WhatsApp</span></a>`;
 
-const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1f3a35"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#f1dca7" font-family="serif">कृ</text></svg>')}`;
+const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1a2340"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#f3dcae" font-family="serif">कृ</text></svg>')}`;
 
 const page = ({ title, description, root, body, script = '' }) => `<!doctype html>
 <html lang="mr">
@@ -107,7 +107,7 @@ const page = ({ title, description, root, body, script = '' }) => `<!doctype htm
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="mr_IN">
-<meta name="theme-color" content="#1f3a35">
+<meta name="theme-color" content="#1a2340">
 <link rel="icon" href="${favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
