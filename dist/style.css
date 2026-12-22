@@ -342,9 +342,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
   .card--soon { display: none; }
 }
 @media (max-width: 880px) {
-  .hero { min-height: 0; padding: 72px 0 64px; }
-  .hero-bg img { object-position: 68% 50%; }
-  .hero::before { background: linear-gradient(180deg, rgba(var(--hero-night), .55) 0%, rgba(var(--hero-night), .82) 45%, rgba(var(--hero-night), .92) 100%); }
+  /* Mobile: artwork becomes a clear picture strip on top, fading into the night-blue text panel */
+  .hero { display: block; min-height: 0; padding: 0 0 56px; }
+  .hero-bg { position: relative; inset: auto; aspect-ratio: 16 / 10; max-height: 520px; }
+  .hero-bg img { object-position: 64% 45%; }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(var(--hero-night), .15) 0%, transparent 25%, transparent 55%, rgb(var(--hero-night)) 100%);
+  }
+  .hero::before { display: none; }
+  .hero-inner { margin-top: -44px; }
   .hero-copy { margin-inline: auto; }
   .hero-copy { text-align: center; }
   .hero-intro, .hero-sub { margin-inline: auto; }
@@ -364,6 +371,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
   .brand-mark { width: 40px; height: 40px; font-size: 19px; }
   .brand-text strong { font-size: 19px; }
   .hero-stats dt { font-size: 32px; }
+  .hero-bg { aspect-ratio: 4 / 3; }
+  .hero-bg img { object-position: 66% 50%; }
   .grid { grid-template-columns: 1fr; gap: 20px; }
   .card--feature { flex-direction: column; }
   .card--feature .card-art { flex: none; min-height: 220px; }
