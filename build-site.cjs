@@ -128,11 +128,14 @@ ${script ? `<script>${script}</script>` : ''}
 </html>
 `;
 
-const card = (a, root, extra = '') => `<a class="card topic-${a.topic}${extra}" href="${root}${a.url}" data-topic="${a.topic}">
+const card = (a, root, extra = '') => `<div class="card topic-${a.topic}${extra}" data-topic="${a.topic}">
+<a class="card-main" href="${root}${a.url}">
 <div class="card-art" aria-hidden="true"><span class="card-ornament">${a.topic === 'sant' ? '॥' : '✽'}</span><span class="card-word">${esc(a.word)}</span><span class="card-line">${esc(a.line)}</span></div>
 <div class="card-body"><p class="eyebrow">${esc(a.category)}</p><h3>${esc(a.title)}</h3><p class="card-desc">${esc(a.description)}</p>
 <div class="card-meta">${readTime(a)}<span class="read-link">वाचा ${icon.arrow}</span></div></div>
-</a>`;
+</a>
+<a class="card-share" data-card-share data-share-title="${esc(a.title)}" data-share-url="${esc(root + a.url)}" href="https://wa.me/?text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर शेअर करा</a>
+</div>`;
 
 /* ------------------------------------------------------------------ *
  *  Home page                                                          *
@@ -212,7 +215,7 @@ ${quoteLines.length ? `<section class="quote-band"><div class="wrap">
     <a class="btn btn-light" href="${waLink}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर संपर्क</a>
   </div>
 </div></section>`,
-  script: `document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.filter,g=document.querySelector('.grid');document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.classList.toggle('is-filtered',f!=='all');g.querySelectorAll('.card[data-topic]').forEach(function(c){c.hidden=f!=='all'&&c.dataset.topic!==f})})});`,
+  script: `document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.filter,g=document.querySelector('.grid');document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.classList.toggle('is-filtered',f!=='all');g.querySelectorAll('.card[data-topic]').forEach(function(c){c.hidden=f!=='all'&&c.dataset.topic!==f})})});document.querySelectorAll('[data-card-share]').forEach(function(l){l.href='https://wa.me/?text='+encodeURIComponent(l.dataset.shareTitle+' — '+new URL(l.dataset.shareUrl,location.href).href)});`,
 });
 fs.writeFileSync('index.html', home);
 
@@ -239,12 +242,13 @@ articles.forEach((a, i) => {
     <p class="eyebrow">${esc(a.category)} · ${topics[a.topic]}</p>
     <h1>${esc(a.title)}</h1>
     <div class="byline"><img src="${root}${site.photoSmall}" alt="" width="200" height="257"><div><strong>${site.author}</strong><span>${readTime(a)}</span></div></div>
+    <a class="article-share" data-share href="https://wa.me/?text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर शेअर करा</a>
   </div></header>
   <div class="article-body wrap-narrow">
     ${prose.map(p => `<p>${esc(p)}</p>`).join('\n    ')}
     ${verse}
     <div class="endmark" aria-hidden="true">॥ ✳ ॥</div>
-    <div class="share"><span>हा लेख आवडला? मित्रांना पाठवा</span><a class="btn btn-small" data-share href="https://wa.me/?text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर शेअर करा</a></div>
+    <div class="share"><span>हा लेख आवडला? मित्रांना पाठवा</span><div class="share-actions"><a class="btn btn-small" data-share href="https://wa.me/?text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer">${icon.chat} WhatsApp वर शेअर करा</a><button type="button" class="btn btn-small" data-copy-link>लेखाची लिंक कॉपी करा</button></div><span class="share-status" data-share-status aria-live="polite"></span></div>
     <aside class="author-box"><img src="${root}${site.photoSmall}" alt="" width="200" height="257" loading="lazy"><div><p class="eyebrow">लेखक</p><h2>${site.author}</h2><p>${esc(site.bio[0])}</p><a href="${root}index.html#about">अधिक माहिती ${icon.arrow}</a></div></aside>
   </div>
 </article>
@@ -256,7 +260,7 @@ articles.forEach((a, i) => {
   <div class="section-head"><div><p class="eyebrow">आणखी वाचा</p><h2>इतर लेख</h2></div></div>
   <div class="grid">${related.map(r => card(r, root)).join('\n')}</div>
 </div></section>`,
-    script: `(function(){var s=document.querySelector('.progress span'),h=document.documentElement;function u(){var m=h.scrollHeight-h.clientHeight;s.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',u,{passive:true});u();var w=document.querySelector('[data-share]');w.href='https://wa.me/?text='+encodeURIComponent(${JSON.stringify(a.title)}+' — '+location.href);})();`,
+    script: `(function(){var s=document.querySelector('.progress span'),h=document.documentElement;function u(){var m=h.scrollHeight-h.clientHeight;s.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',u,{passive:true});u();document.querySelectorAll('[data-share]').forEach(function(w){w.href='https://wa.me/?text='+encodeURIComponent(${JSON.stringify(a.title)}+' — '+location.href)});document.querySelectorAll('[data-card-share]').forEach(function(l){l.href='https://wa.me/?text='+encodeURIComponent(l.dataset.shareTitle+' — '+new URL(l.dataset.shareUrl,location.href).href)});var c=document.querySelector('[data-copy-link]'),p=document.querySelector('[data-share-status]');c.addEventListener('click',async function(){var t=location.href;try{if(!navigator.clipboard)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(t);p.textContent='लेखाची लिंक कॉपी झाली.'}catch(e){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();var ok=document.execCommand('copy');document.body.removeChild(x);p.textContent=ok?'लेखाची लिंक कॉपी झाली.':'लिंक कॉपी करता आली नाही. ब्राउझरचा address bar वापरा.'}})})();`,
   });
   fs.writeFileSync(a.url, html);
 });
