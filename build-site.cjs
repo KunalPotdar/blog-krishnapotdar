@@ -32,7 +32,7 @@ const topics = {
   samaj: 'समाज आणि राज्य',
 };
 
-// Articles in display order. The first one is featured on the home page.
+// Articles in display order. Featured articles receive the larger home-page card.
 const articles = [
   { source: 'article-source.txt', slug: 'dnyaneshwari', topic: 'sant', category: 'साहित्य आणि अध्यात्म', word: 'ज्ञानेश्वरी', line: 'ज्ञान · भक्ती · साहित्य', description: 'ज्ञानेश्वरीतील मराठी भाषेचे सामर्थ्य, भक्ती आणि सर्वसमावेशक विचारांचा मागोवा.' },
   { source: 'kalidas-source.txt', slug: 'kalidas', topic: 'kavya', category: 'साहित्य आणि काव्य', word: 'महाकवी', line: 'प्रेम · सौंदर्य · निसर्ग', description: 'कालिदासाच्या काव्यातील प्रेम, निसर्गदृष्टी आणि अजरामर साहित्यकृतींचा परिचय.' },
@@ -40,7 +40,9 @@ const articles = [
   { source: 'sant-tukaram-source.txt', slug: 'sant-tukaram', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'तुकाराम', line: 'भक्ती · संघर्ष · समता', description: 'तुकारामांच्या अभंगांतून भक्ती, अंत:संघर्ष, विनम्रता आणि समाजप्रबोधनाचा मागोवा.' },
   { source: 'sarvasamanyanche-parabrahma-source.txt', slug: 'sarvasamanyanche-parabrahma', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'विठ्ठल', line: 'भक्ती · समता · प्रेम', description: 'वारकरी संतांच्या अभंगांतून विठ्ठलभक्ती, प्रेम, समता आणि सदाचाराचा संदेश.', verseLines: 4 },
   { source: 'nirmala-putul-source.txt', slug: 'nirmala-putul', topic: 'samakalin', category: 'स्त्री विमर्श आणि साहित्य', word: 'निर्मला पुतुल', line: 'स्त्री · आदिवासी · कविता', description: 'आदिवासी स्त्रियांचे जीवन, शोषण, हक्क आणि मानवी संवेदनांची मांडणी.' },
-  { source: 'gulzar-source.txt', slug: 'gulzar', topic: 'samakalin', category: 'साहित्य आणि चित्रपट', word: 'गुलजार', line: 'कविता · सिनेमा · संवेदना', description: 'कविता, त्रिवेणी, चित्रपट आणि विविध भाषांवरील प्रेमाचा बहुआयामी कलावंत.' },
+  { source: 'akkarmashi-source.txt', slug: 'akkarmashi', topic: 'samakalin', category: 'दलित साहित्य आणि समाज', word: 'अक्करमाशी', line: 'दलित आत्मकथा · जातीय विषमता · समाज', description: 'शरणकुमार लिंबाळे यांच्या अक्करमाशीतील अनैतिकता, जातीय विषमता आणि स्त्रीजीवनाचा वस्तुनिष्ठ आलेख.', featured: true },
+  { source: 'baramashi-source.txt', slug: 'baramashi', topic: 'samakalin', category: 'दलित साहित्य आणि समाज', word: 'बारामाशी', line: 'दलित साहित्य · स्तरबदल · दुविधा', description: 'शरणकुमार लिंबाळे यांच्या बारामाशीतील स्तरबदल, दुभंगलेपण आणि मनाच्या दुविधेचा अभ्यास.', featured: true },
+  { source: 'gulzar-source.txt', slug: 'gulzar', topic: 'samakalin', category: 'साहित्य आणि चित्रपट', word: 'गुलजार', line: 'कविता · सिनेमा · संवेदना', description: 'कविता, त्रिवेणी, चित्रपट आणि विविध भाषांवरील प्रेमाचा बहुआयामी कलावंत.', featured: true },
   { source: 'the-alchemist-source.txt', slug: 'the-alchemist', topic: 'samakalin', category: 'कादंबरी आणि प्रेरणा', word: 'द अल्केमिस्ट', line: 'स्वप्न · साहस · प्रेरणा', description: 'पाउलो कोएलो यांच्या द अल्केमिस्ट कादंबरीतील स्वप्न, आत्मशोध आणि जीवनप्रेरणेचा मागोवा.' },
   { source: 'sant-namdev-source.txt', slug: 'sant-namdev', topic: 'sant', category: 'भक्ती आणि अध्यात्म', word: 'नामदेव', line: 'भक्ती · समता · समाज', description: 'नामस्मरण, प्रेम, समता आणि समाजप्रबोधनाचा संत नामदेवांच्या कार्यातून घेतलेला मागोवा.' },
   { source: 'sant-gadge-baba-source.txt', slug: 'sant-gadge-baba', topic: 'sant', category: 'समाज सुधारणा आणि संत साहित्य', word: 'गाडगेबाबा', line: 'शिक्षण · समता · स्वच्छता', description: 'शिक्षण, अंधश्रद्धा निर्मूलन, जातीय सलोखा आणि स्वच्छतेच्या गाडगेबाबांच्या विचारांचा मागोवा.' },
@@ -171,7 +173,7 @@ const home = page({
     </div>
   </div>
   <div class="grid">
-    ${articles.map((a, i) => card(a, '', i === 0 ? ' card--feature' : '')).join('\n    ')}
+    ${articles.map(a => card(a, '', a.featured ? ' card--feature' : '')).join('\n    ')}
     ${'<div class="card card--soon" aria-hidden="true"><span>✳</span><p>पुढील लेख लवकरच</p><small>अक्षरयात्रा सुरूच आहे</small></div>'.repeat(fillers)}
   </div>
 </div></section>
