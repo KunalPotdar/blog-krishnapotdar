@@ -7,6 +7,7 @@ const fs = require('fs');
  * ------------------------------------------------------------------ */
 const site = {
   name: 'सर्वस्पर्शी अक्षरयात्रा',
+  url: 'https://www.aksharsparsh.com',
   author: 'डॉ. कृष्णा पोतदार',
   authorShort: 'कृष्णा पोतदार',
   role: 'मराठी लेखक',
@@ -97,7 +98,7 @@ const footer = root => `<footer class="site-footer"><div class="wrap footer-inne
 
 const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1a2340"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#f3dcae" font-family="serif">कृ</text></svg>')}`;
 
-const page = ({ title, description, root, body, script = '' }) => `<!doctype html>
+const page = ({ title, description, url, root, body, script = '' }) => `<!doctype html>
 <html lang="mr">
 <head>
 <meta charset="utf-8">
@@ -106,8 +107,15 @@ const page = ({ title, description, root, body, script = '' }) => `<!doctype htm
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${site.author}">
 <meta property="og:type" content="${root ? 'article' : 'website'}">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${site.url}/${site.heroBanner}">
+<meta property="og:image:secure_url" content="${site.url}/${site.heroBanner}">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="${esc(site.name)}">
 <meta property="og:locale" content="mr_IN">
 <meta name="theme-color" content="#1a2340">
 <link rel="icon" href="${favicon}">
@@ -147,6 +155,7 @@ const fillers = (3 - ((articles.length - 1) % 3)) % 3;
 const home = page({
   title: `${site.author} — ${site.name}`,
   description: `${site.author} यांचे मराठी लेखन — ${site.name}. ${site.tagline}`,
+  url: `${site.url}/`,
   root: '',
   body: `
 <section class="hero">
@@ -200,12 +209,13 @@ ${quoteLines.length ? `<section class="quote-band"><div class="wrap">
 </div></section>
 
 <section id="books" class="section section-books"><div class="wrap books-inner">
-  <div class="book-mock" aria-hidden="true"><div class="book-cover"><span>॥</span><b>आगामी</b><small>${site.author}</small></div></div>
+  <div class="book-mock"><a href="https://amzn.in/d/0gy2U2w7" target="_blank" rel="noopener noreferrer" aria-label="अरे बघा आयुष्याकडे — Amazon वर खरेदी करा"><img class="book-cover" src="dist/atre-badha-ayushyakad-book.png" alt="अरे बघा आयुष्याकडे — डॉ. कृष्णा पोतदार" width="313" height="500"></a></div>
   <div>
     <p class="eyebrow">वाचनासाठी</p>
     <h2>पुस्तके</h2>
-    <p class="lead">पुस्तकांची माहिती लवकरच उपलब्ध होईल.</p>
-    <p>नव्या पुस्तकांविषयी माहिती मिळवण्यासाठी WhatsApp वर संपर्क साधा.</p>
+    <p class="lead">अरे बघा आयुष्याकडे</p>
+    <p>डॉ. कृष्णा पोतदार</p>
+    <a class="btn btn-primary" href="https://amzn.in/d/0gy2U2w7" target="_blank" rel="noopener noreferrer">Amazon वर खरेदी करा</a>
   </div>
 </div></section>
 
@@ -233,6 +243,7 @@ articles.forEach((a, i) => {
   const html = page({
     title: `${a.title} — ${site.author}`,
     description: a.description,
+    url: `${site.url}/dist/${a.slug}.html`,
     root,
     body: `
 <div class="progress" aria-hidden="true"><span></span></div>
